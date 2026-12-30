@@ -1,0 +1,6 @@
+name = "Speedometer"
+version = "0.5.0"
+author = "UriFuentes"
+description = "Speed ring with a speed limit sign on the minimap."
+library = "speedometer.so"
+enabled = false

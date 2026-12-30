@@ -50,7 +50,7 @@ nothing.
 | Vodka Continued 1.1.4 | Made to work, both Native and Legacy. Checked against its source code, not tested in game yet. |
 | Larp More Better 0.9.1 | Made to work from 0.3.2. Checked against its source code, not tested in game yet. |
 | VODKA (the original) | Should work the same way as Vodka Continued's Legacy mode. Not tested in game. |
-| PengVIn | Does not work. PengVIn runs on Linux and this is a Windows mod. |
+| PengVIn | Works. Native Linux port in [`pengvin/speedometer`](pengvin/speedometer): the ring, the speed limit sign and the settings file, tested in game on the km/h build with the sign. The phone app is not in the port yet. |
 
 If nothing shows up, open `Speedometer\Speedometer.log` in the `mods` folder. It says why.
 
@@ -107,6 +107,11 @@ You need the Visual Studio 2022 Build Tools (C++) and CMake 3.28 or newer.
     powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Config Release
 
 The five `.asi` files end up in `build\Release`. `tools\package.ps1` packs them into zips in `dist`.
+
+### PengVIn (Linux)
+
+The native Linux port lives in [`pengvin/speedometer`](pengvin/speedometer). It builds with PengVIn's `pengvin-mod`
+command and a C++ compiler instead of CMake and Visual Studio; see its README for the flags and the install steps.
 
 ## Credits
 
