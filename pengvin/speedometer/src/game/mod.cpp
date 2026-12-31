@@ -41,7 +41,7 @@ static std::uint64_t nowMs() {
 PG_WIN64 void onMinimapTick(void* cm) {
   const auto addr = reinterpret_cast<std::uintptr_t>(cm);
   Settings settings = gSettings.load(std::memory_order_relaxed);
-  settings.limitPopup = settings.limitPopup && gHasLimitSign;
+  if (!gHasLimitSign) settings.limitShow = LimitShow::off;
   const std::uint64_t now = nowMs();
   std::optional<float> mps = gSampler.sample(now, readPlayerVehicleSpeed(gBase), settings.updateMs);
   if (gRing) {

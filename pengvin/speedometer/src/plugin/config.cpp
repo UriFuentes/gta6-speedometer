@@ -135,7 +135,7 @@ void writeValue(const std::filesystem::path& ini, const std::string& key,
 
 void addMissing(const std::filesystem::path& ini, bool withUnits) {
   struct Key { const char* name; const char* value; };
-  const Key keys[] = {{"Units", "mph"}, {"LimitPopup", "1"}, {"Simple", "0"}, {"UpdateRate", "instant"}};
+  const Key keys[] = {{"Units", "mph"}, {"LimitPopup", "dynamic"}, {"Simple", "0"}, {"UpdateRate", "instant"}};
   for (const Key& k : keys) {
     if (!withUnits && std::string(k.name) == "Units") continue;
     if (read(ini, k.name, "?") == "?") writeValue(ini, k.name, k.value);
@@ -154,9 +154,9 @@ void writeDefaultConfig(const std::filesystem::path& ini, bool withUnits) {
   f << "; Speedometer settings. Saving this file changes them while you play.\r\n"
        "[Speedometer]\r\n"
     << (withUnits ? "; mph or kmh\r\nUnits=mph\r\n" : "")
-    << "; 1 = the speed limit sign slides out near the limit, 0 = never.\r\n"
+    << "; The speed limit sign: dynamic = slides out near the limit, always, or off.\r\n"
        "; The version without the sign ignores this.\r\n"
-       "LimitPopup=1\r\n"
+       "LimitPopup=dynamic\r\n"
        "; 1 = only the speed as text, without the ring and the sign.\r\n"
        "Simple=0\r\n"
        "; How often the speed changes: instant, 1s or 2s.\r\n"
@@ -172,7 +172,9 @@ Settings loadConfig(const std::filesystem::path& ini) {
   Settings s;
   s.margins = {margin("MarginRight"), margin("MarginBottom")};
   if (isOneOf(read(ini, "Units"), {"kmh", "km/h", "kph"})) s.units = Units::kmh;
-  s.limitPopup = readSwitch(ini, "LimitPopup", s.limitPopup);
+  // Before 0.6.0 this was a switch, which is still understood.
+  if (read(ini, "LimitPopup") == "always") s.limitShow = LimitShow::always;
+  else if (!readSwitch(ini, "LimitPopup", true)) s.limitShow = LimitShow::off;
   s.simple = readSwitch(ini, "Simple", s.simple);
   const std::string rate = read(ini, "UpdateRate");
   if (isOneOf(rate, {"1s", "1"})) s.updateMs = 1000;
@@ -182,7 +184,9 @@ Settings loadConfig(const std::filesystem::path& ini) {
 
 void saveConfig(const std::filesystem::path& ini, const Settings& s) {
   writeValue(ini, "Units", s.units == Units::kmh ? "kmh" : "mph");
-  writeValue(ini, "LimitPopup", s.limitPopup ? "1" : "0");
+  writeValue(ini, "LimitPopup", s.limitShow == LimitShow::always ? "always"
+                            : s.limitShow == LimitShow::off  ? "off"
+                                                             : "dynamic");
   writeValue(ini, "Simple", s.simple ? "1" : "0");
   writeValue(ini, "UpdateRate", !s.updateMs ? "instant" : s.updateMs == 1000 ? "1s" : "2s");
 }

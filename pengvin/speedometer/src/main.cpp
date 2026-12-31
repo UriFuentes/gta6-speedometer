@@ -39,7 +39,7 @@ std::uint32_t idle() { return 1000; }
 extern "C" PENGVIN_MOD_EXPORT bool pengvin_mod_entry(const pengvin_host_api_t* host,
                                                       pengvin_mod_callbacks_t* callbacks) {
   if (!pengvin::detail::adopt(host, callbacks)) return false;
-  logLine("Speedometer 0.5.0 (PengVIn port) loading");
+  logLine("Speedometer 0.6.0 (PengVIn port) loading");
   const auto img = findTitleImage(std::chrono::seconds(0));
   if (!img) {
     logLine("GTA VI 1.0.2.1 not found: mod idle");

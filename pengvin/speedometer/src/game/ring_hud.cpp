@@ -114,9 +114,10 @@ bool RingHud::tick(std::uintptr_t minimap, std::optional<float> mps, float limit
   }
   const int speed = speedFromMps(*mps, s->units);
   gauge::Look look{.mph = *mps * 2.2369363f};
-  s->sign.update(nowMs, speed, postedLimitFromMps(limitMps, s->units), s->units);
+  s->sign.update(nowMs, speed, postedLimitFromMps(limitMps, s->units), s->units,
+                 settings.limitShow == LimitShow::always);
   look.over = s->sign.over();
-  if (settings.limitPopup) {
+  if (settings.limitShow != LimitShow::off) {
     look.limit = s->sign.limit();
     look.signOut = s->sign.out();
   }

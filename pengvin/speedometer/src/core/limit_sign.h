@@ -9,10 +9,12 @@
 std::optional<int> postedLimitFromMps(float mps, Units units);
 
 // Follows the road's limit. The sign is out within 5 mph (8 km/h) of it or above; `over` is above
-// it. Speeds and limits are the numbers on screen; start a new one when the units change.
+// it. With `always` the sign is out for as long as there is a limit. Speeds and limits are the
+// numbers on screen; start a new one when the units change.
 class LimitSign {
  public:
-  void update(std::uint64_t nowMs, int speed, std::optional<int> limit, Units units);
+  void update(std::uint64_t nowMs, int speed, std::optional<int> limit, Units units,
+              bool always = false);
 
   float out() const;  // 0..1, eased
   int limit() const { return limit_; }  // the last one known; 0 none yet

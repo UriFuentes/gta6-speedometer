@@ -35,8 +35,9 @@ switch it on in the launcher's **Mods** tab (`speedometer = true` in `.pengvin/s
 game and get in a car.
 
 On the first run the mod creates `speedometer.ini` beside the library. It has the same settings as the Windows
-versions (except `Units`, which the build flags fix): `LimitPopup`, `Simple`, `UpdateRate`, `MarginRight` and
-`MarginBottom`. Saving the file changes the speedometer while you play.
+versions (except `Units`, which the build flags fix): `LimitPopup` (`dynamic`, `always`, `off`; `1`/`0` from older
+versions still work), `Simple`, `UpdateRate`, `MarginRight` and `MarginBottom`. Saving the file changes the
+speedometer while you play.
 
 If the ring does not show, open `.pengvin/logs/speedometer.log` in the mods folder. It says why.
 
