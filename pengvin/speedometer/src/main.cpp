@@ -8,15 +8,21 @@
 
 #include "game/image.h"
 #include "game/mod.h"
+#include "phone/phone_ui.h"
 #include "plugin/config.h"
 #include "plugin/log.h"
 
 namespace {
 
-#if defined(SPEEDOMETER_LIMIT_SIGN)
+#if defined(SPEEDOMETER_PHONE) || defined(SPEEDOMETER_LIMIT_SIGN)
 constexpr Style kStyle = Style::ringWithLimitSign;
 #else
 constexpr Style kStyle = Style::ring;
+#endif
+#if defined(SPEEDOMETER_PHONE)
+constexpr bool kPhone = true;  // the settings app on the in-game phone
+#else
+constexpr bool kPhone = false;
 #endif
 #if defined(SPEEDOMETER_KMH)
 constexpr Units kUnits = Units::kmh;
@@ -27,7 +33,7 @@ constexpr Units kUnits = Units::mph;
 // Without the phone app the units are the version's own, whatever the ini says.
 Settings load(const std::filesystem::path& ini) {
   Settings s = loadConfig(ini);
-  s.units = kUnits;
+  if (!kPhone) s.units = kUnits;
   return s;
 }
 
@@ -46,7 +52,11 @@ extern "C" PENGVIN_MOD_EXPORT bool pengvin_mod_entry(const pengvin_host_api_t* h
     return false;
   }
   const std::filesystem::path ini = pengvin::ini_path;
-  writeDefaultConfig(ini, false);
+  writeDefaultConfig(ini, kPhone);
   if (!modStart(*img, kStyle, load(ini))) return false;
+#if defined(SPEEDOMETER_PHONE)
+  if (!phoneUiStart(ini.string()))
+    logLine("the phone app was not added: the settings stay in the ini");
+#endif
   return pengvin::start_tick(host, callbacks, idle);
 }

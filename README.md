@@ -50,7 +50,7 @@ nothing.
 | Vodka Continued 1.1.4 | Made to work, both Native and Legacy. Checked against its source code, not tested in game yet. |
 | Larp More Better 0.9.1 | Made to work from 0.3.2. Checked against its source code, not tested in game yet. |
 | VODKA (the original) | Should work the same way as Vodka Continued's Legacy mode. Not tested in game. |
-| PengVIn | Works. Native Linux port in [`pengvin/speedometer`](pengvin/speedometer): the ring, the speed limit sign and the settings file, tested in game on the km/h build with the sign. The phone app is not in the port yet. |
+| PengVIn | Works. Native Linux port in [`pengvin/speedometer`](pengvin/speedometer): the ring, the speed limit sign, the settings file and the settings app on the phone (`-DSPEEDOMETER_PHONE`), tested in game. |
 
 If nothing shows up, open `Speedometer\Speedometer.log` in the `mods` folder. It says why.
 
